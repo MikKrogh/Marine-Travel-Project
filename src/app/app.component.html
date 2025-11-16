@@ -18,10 +18,12 @@
     <tr>
       <th>Title</th>
       <th>Full Name</th>
+      <th>Company</th>
     </tr>
     <tr *ngFor="let c of customers; let idx = index">
       <td>{{ c.title }}</td>
       <td>{{ c.fullName }}</td>
+      <td>{{ c.companyName }}</td>
     </tr>
   </table>
 
