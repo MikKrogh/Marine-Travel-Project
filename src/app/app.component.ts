@@ -54,7 +54,8 @@ export class AppComponent implements OnInit {
       next: (data) => {
         this.customers = data;
         this.loading = false;
-        // this.customers = SortByTitle(this.customers);
+        this.fetchCompanyNames();
+        // this.customers = SortByTitle(this.customers);        
       }
     });
     error: (err: unknown) => {
@@ -70,6 +71,17 @@ export class AppComponent implements OnInit {
       titles.push(this.customers[i].title);
     }
     return titles.filter(x => x !== undefined);
+  }
+
+  fetchCompanyNames(){  
+    this.customers.forEach(customer =>{
+      this.api.GetCompany(customer.companyId).subscribe(
+        {
+          next: (company) => {customer.companyName = company.companyName},
+          error: (err) => {console.log("get rekt")}
+        }
+      )
+    })
   }
 
   logAllCustomers() {
